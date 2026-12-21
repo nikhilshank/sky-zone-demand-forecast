@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sky Zone Schaumburg demand forecast</title>
+<meta name="description" content="Pick a day and see how many guests were forecast, how many came, and what food and staff to plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+:root{color-scheme:light;--page:#fff;--sheet:#f1f5fa;--ink:#12233d;--soft:#566379;--line:#ccd6e3;--blue:#257de0;--deep:#1757ac;--pad:#f47230;--r0:#e3effc;--r1:#b6d5f8;--r2:#6aabf1;--r3:#257de0;--r4:#0f4a96;--gray:#a9b4c2}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0f1826;--sheet:#172335;--ink:#edf2f8;--soft:#a0afc3;--line:#33435a;--blue:#4b9bf0;--deep:#84b9f3;--pad:#f0803f;--r0:#1b2c44;--r1:#17447e;--r2:#2370cd;--r3:#6aabf1;--r4:#cce3fd;--gray:#64748a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:400 17px/1.55 Archivo,system-ui,sans-serif}
+main,footer{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,.count{font-stretch:125%;letter-spacing:-.02em;line-height:1.08}
+h1{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:750;max-width:18ch;margin:56px 0 16px;text-wrap:balance}
+h2{font-size:1.45rem;font-weight:700;margin:0 0 6px}
+p{margin:0 0 12px;max-width:66ch}
+a{color:var(--deep);text-underline-offset:3px}
+.soft{color:var(--soft)}
+.picker{margin-top:36px}
+.scroll{position:relative;overflow-x:auto;padding:4px 0 10px}
+.year{display:grid;grid-template-columns:36px repeat(var(--weeks),minmax(15px,1fr));grid-template-rows:20px repeat(7,auto);gap:3px;min-width:920px;font-size:12px;color:var(--soft)}
+.year span{align-self:center;white-space:nowrap}
+.day{appearance:none;border:0;padding:0;aspect-ratio:1;border-radius:2px;background:var(--c);cursor:pointer}
+.day.special{box-shadow:inset 0 0 0 2px var(--pad)}
+.day:hover{outline:2px solid var(--soft);outline-offset:1px}
+.day[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
+.day:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--pad);outline-offset:2px}
+.key{display:flex;gap:8px 20px;flex-wrap:wrap;font-size:14px;color:var(--soft);align-items:center}
+.key i{display:inline-block;width:14px;height:14px;border-radius:2px;vertical-align:-2px;margin-right:3px}
+.jump{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 0}
+.jump select{font:inherit;font-size:16px;color:inherit;background:var(--page);border:1px solid var(--gray);border-radius:4px;padding:8px 10px;max-width:100%}
+.sheet{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--sheet);border-top:6px solid var(--pad);margin:28px 0 64px}
+.sheet>div{padding:28px 32px 32px}
+.sheet>div+div{border-left:1px solid var(--line)}
+.count{font-size:clamp(3.4rem,8vw,5.6rem);font-weight:780;margin:14px 0 2px;font-variant-numeric:tabular-nums}
+.verdict{font-size:1.1rem;margin:14px 0 20px;min-height:3.2em}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 14px;align-items:center;font-size:15px}
+.track{display:flex;align-items:center;gap:8px}
+.bar{height:14px;border-radius:0 3px 3px 0;min-width:2px;background:var(--gray)}
+.bar.f{background:var(--blue)}.bar.a{background:var(--ink)}
+.track b{font-variant-numeric:tabular-nums;font-weight:650}
+.why{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:15.5px}
+label{display:flex;justify-content:space-between;font-size:15px;margin-top:12px}
+input[type=range]{width:100%;accent-color:var(--blue);height:28px;margin:0}
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:8px}
+td,th{padding:6px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+th{color:var(--soft);font-size:14px}
+td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+td:last-child{font-weight:650}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;margin-bottom:56px}
+footer{border-top:1px solid var(--line);padding-top:20px;padding-bottom:40px;font-size:15px;color:var(--soft)}
+@media(max-width:800px){.sheet,.notes{grid-template-columns:minmax(0,1fr)}.sheet>div{padding:22px 20px}.sheet>div+div{border-left:0;border-top:1px solid var(--line)}h1{margin-top:36px}}
+</style>
+</head>
+<body>
+<main>
+<h1>How busy will the trampoline park be?</h1>
+<p>This forecast plans food and staff for Sky Zone Schaumburg. Pick any day below. Each forecast used only what was known at the start of that week, so you can check it against what really happened.</p>
+<p id="headline"></p>
+<section class="picker" aria-label="Pick a day">
+<div class="scroll"><div class="year" id="year"></div></div>
+<div class="key"><span>Guests who came: <i style="background:var(--r0)"></i>under 100 <i style="background:var(--r1);margin-left:8px"></i>100+ <i style="background:var(--r2);margin-left:8px"></i>250+ <i style="background:var(--r3);margin-left:8px"></i>450+ <i style="background:var(--r4);margin-left:8px"></i>650+</span><span><i style="box-shadow:inset 0 0 0 2px var(--pad)"></i>Holiday or school break</span><span>Gaps: closed or booked privately</span></div>
+<div class="jump"><label for="jump" style="margin:0">Go to a day</label><select id="jump"></select></div>
+</section>
+<section class="sheet" aria-label="Plan for the day">
+<div>
+<h2 id="when"></h2><div class="soft" id="occasion"></div>
+<div class="count" id="count"></div><div class="soft" id="range"></div>
+<p class="verdict" id="verdict" aria-live="polite"></p>
+<div class="bars" id="bars"></div>
+<p class="why" id="why"></p>
+</div>
+<div>
+<h2>Prep list</h2>
+<p class="soft" id="staff" style="margin:0"></p>
+<label for="buffer"><span>Safety margin</span><output id="bufferOut" for="buffer"></output></label>
+<input type="range" id="buffer" min="0" max="40" step="5" value="15">
+<table><thead><tr><th scope="col">Food</th><th scope="col">Prepare</th></tr></thead><tbody id="prep"></tbody></table>
+</div>
+</section>
+<section class="notes">
+<div><h2>What it's good at</h2><p>Ordinary weekdays and weekends are steady, and school breaks fill quiet weekdays in ways last week's count can't show. The forecast sees both coming.</p></div>
+<div><h2>What it can't see</h2><p>Private events, local competition and one-off surprises. Its biggest misses were the Saturday after Thanksgiving, MLK Day and Good Friday, which this data holds only once or twice.</p></div>
+</section>
+</main>
+<footer>Independent project by Nikhil Shankar, published with the owners' permission. Not an official Sky Zone product. <a href="https://github.com/nikhilshank/sky-zone-demand-forecast">See the code and method on GitHub</a>.</footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),$=id=>document.getElementById(id);
+const at=s=>new Date(s+'T12:00:00'),long=d=>d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+const short=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const byDate=new Map(D.days.map(d=>[d.date,d]));let now;
+$('headline').textContent=`Across ${D.tested} days, it missed by ${D.improvement}% less than guessing the same as last week.`;
+const first=at(D.days[0].date),mon=new Date(first);mon.setDate(first.getDate()-(first.getDay()+6)%7);
+const spot=d=>Math.round((at(d)-mon)/864e5),year=$('year');
+year.style.setProperty('--weeks',Math.floor(spot(D.days.at(-1).date)/7)+1);
+['Mon','','Wed','','Fri','','Sun'].forEach((n,i)=>{const s=document.createElement('span');s.textContent=n;s.style.gridArea=`${i+2}/1`;year.append(s)});
+let month=-1;const cells=new Map();
+D.days.forEach((d,i)=>{const n=spot(d.date),col=Math.floor(n/7)+2,t=at(d.date);
+ if(t.getMonth()!==month){month=t.getMonth();if(i||t.getDate()<20){const s=document.createElement('span');s.textContent=t.toLocaleDateString('en-US',{month:'short'});s.style.gridArea=`1/${col}/2/span 3`;year.append(s)}}
+ const b=document.createElement('button'),g=d.guests;b.type='button';b.className='day'+(d.special?' special':'');
+ b.style.cssText=`grid-area:${n%7+2}/${col};--c:var(--r${g<100?0:g<250?1:g<450?2:g<650?3:4})`;
+ b.title=`${short(t)}: ${g} guests`;b.setAttribute('aria-label',`${long(t)}, ${g} guests`);b.setAttribute('aria-pressed','false');b.tabIndex=-1;
+ b.onclick=()=>show(d.date);
+ b.onkeydown=e=>{const m={ArrowRight:7,ArrowLeft:-7,ArrowDown:1,ArrowUp:-1}[e.key];if(!m)return;e.preventDefault();const x=at(d.date);for(let k=0;k<4;k++){x.setDate(x.getDate()+m);const key=x.toLocaleDateString('en-CA');if(byDate.has(key)){show(key);cells.get(key).focus();return}}};
+ cells.set(d.date,b);year.append(b)});
+const group=(name,list)=>{const o=document.createElement('optgroup');o.label=name;list.forEach(d=>o.append(new Option(short(at(d.date))+(d.occasion?`, ${d.occasion}`:''),d.date)));$('jump').append(o)};
+group('Holidays and school breaks',D.days.filter(d=>d.special));group('Ordinary days',D.days.filter(d=>!d.special));
+$('jump').onchange=e=>show(e.target.value);$('buffer').oninput=plan;
+function show(key){if(now){cells.get(now.date).setAttribute('aria-pressed','false');cells.get(now.date).tabIndex=-1}
+ now=byDate.get(key);cells.get(key).setAttribute('aria-pressed','true');cells.get(key).tabIndex=0;$('jump').value=key;
+ $('when').textContent=long(at(key));$('occasion').textContent=now.occasion||'Ordinary day';
+ $('count').textContent=now.forecast;
+ $('range').textContent='guests forecast'+(now.low===null?'':`, likely between ${now.low} and ${now.high}`);
+ const a=Math.abs(now.forecast-now.guests),l=Math.abs(now.lastWeek-now.guests);
+ $('verdict').textContent=`${now.guests} came. The forecast was off by ${a}. `+(a<l?`Going by last week would have been off by ${l}.`:a>l?`Going by last week was closer this time, off by ${l}.`:'Going by last week was equally close.');
+ const top=Math.max(now.guests,now.forecast,now.lastWeek);$('bars').replaceChildren(...[['Forecast',now.forecast,'f'],['Actually came',now.guests,'a'],['Last week',now.lastWeek,'']].flatMap(([n,v,c])=>{const s=document.createElement('span'),t=document.createElement('div'),r=document.createElement('div'),x=document.createElement('b');s.textContent=n;t.className='track';r.className='bar '+c;r.style.width=`${v/top*82}%`;x.textContent=v;t.append(r,x);return[s,t]}));
+ const day=at(key).toLocaleDateString('en-US',{weekday:'long'}),diff=now.forecast-now.normal;
+ $('why').textContent=now.special?`A normal ${day} brought about ${now.normal} guests. Because of the ${now.occasion==='School break'?'school break':'holiday'}, the forecast ${diff>=0?'added':'took off'} ${Math.abs(diff)}.`:`This is the average of the last four normal ${day}s, skipping holidays and school breaks.`;
+ plan()}
+function plan(){const b=+$('buffer').value;$('bufferOut').textContent=`${b}% extra`;
+ $('staff').textContent=`For ${now.forecast} guests, with ${Math.max(3,Math.ceil(now.forecast/8))} staff through the day (1 per 8 guests).`;
+ $('prep').replaceChildren(...D.rates.map(([n,r])=>{const t=document.createElement('tr'),x=document.createElement('td'),y=document.createElement('td');x.textContent=n;y.textContent=Math.ceil(+(now.forecast*r/100*(1+b/100)).toFixed(6));t.append(x,y);return t}))}
+show(byDate.has('2026-03-26')?'2026-03-26':D.days[0].date);
+const box=document.querySelector('.scroll');box.scrollLeft=cells.get(now.date).offsetLeft-box.clientWidth/2;
+</script>
+</body>
+</html>

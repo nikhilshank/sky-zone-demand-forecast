@@ -1,0 +1,40 @@
+{
+  "days_tested": 366,
+  "special_days_tested": 34,
+  "first_day": "2025-05-26",
+  "last_day": "2026-05-29",
+  "improvement_pct": 24.3,
+  "improvement_low_pct": 13.1,
+  "improvement_high_pct": 33.4,
+  "improvement_special_pct": 28.4,
+  "range_coverage_pct": 78.7,
+  "range_days": 301,
+  "range_median_width": 159,
+  "average_miss": {
+    "Same day last week": {
+      "all_days": 90.2,
+      "holidays_and_breaks": 200.1,
+      "ordinary_days": 78.9
+    },
+    "Tree model on every day": {
+      "all_days": 79.0,
+      "holidays_and_breaks": 149.7,
+      "ordinary_days": 71.7
+    },
+    "Normal-day average + flat holiday bump": {
+      "all_days": 70.1,
+      "holidays_and_breaks": 162.6,
+      "ordinary_days": 60.6
+    },
+    "This forecast": {
+      "all_days": 68.3,
+      "holidays_and_breaks": 143.3,
+      "ordinary_days": 60.6
+    }
+  },
+  "original_test": {
+    "fold_average_pct": 20.2,
+    "all_days_pooled_pct": 30.7,
+    "special_days_tested": 33
+  }
+}

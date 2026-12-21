@@ -1,0 +1,20 @@
+# Guest data must never be committed
+*BookingsCore*
+*_Membership_*
+*.joblib
+*.pkl
+*.env
+/raw/
+/rebuilt/
+
+# Python
+__pycache__/
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.DS_Store

@@ -31,7 +31,7 @@ A trampoline park sees 60 guests one Tuesday and 500 the next. This project fore
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
   A[Past attendance] --> B[Average of the last<br/>four normal same weekdays]
   C[Holidays and<br/>school calendars] --> D{Holiday or<br/>school break?}
   B --> D
